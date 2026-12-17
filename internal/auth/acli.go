@@ -75,7 +75,7 @@ func (a Acli) read(p acliProfile) (Credential, error) {
 	if secret == nil {
 		secret = keyring.Get
 	}
-	raw, err := secret("acli:jira:"+p.CloudID, p.AccountID)
+	raw, err := secret("acli", "jira:"+p.CloudID+":"+p.AccountID)
 	if err != nil {
 		if errors.Is(err, keyring.ErrNotFound) {
 			return Credential{}, errors.New("no acli token found: run 'acli jira auth login --web'")
