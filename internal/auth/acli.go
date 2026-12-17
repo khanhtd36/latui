@@ -75,7 +75,6 @@ func (a Acli) read(p acliProfile) (Credential, error) {
 	if secret == nil {
 		secret = keyring.Get
 	}
-	//raw, err := secret("acli:jira:"+p.CloudID, p.AccountID)
 	raw, err := secret("acli", "jira:"+p.CloudID+":"+p.AccountID)
 	if err != nil {
 		if errors.Is(err, keyring.ErrNotFound) {
